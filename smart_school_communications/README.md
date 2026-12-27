@@ -1,4 +1,4 @@
-# School Management System | Odoo 20.0.1.3.0
+# School Management System | Odoo 20.0.1.3.1
 
 Install **School Management System** once. Odoo loads eight technical components under the School menu. The existing entry point stays `smart_school_communications` so the previous installation and record identifiers remain usable. The interface and store page are in English. The illustrated Gujarati walkthrough is in `docs/Smart-School-Setup-GU.pdf`.
 
@@ -10,21 +10,25 @@ Inside the demo, the dashboard sidebar and cards open fictional reports. In AY 2
 
 The two examples are independent school snapshots. Only the featured pupil's history is linked across both examples by admission number. No extra students are promoted or posted into the company. The optional native test fixture is documented at the end.
 
+## Live workspace navigation
+
+The sidebar opens the staff lists directly even when the selected company has no academic year. Use **Parent portal** to manage guardian access and **View demo → Parent portal** for the sample family page. Choose **Quizzes** for a short assessment, **Exams** for regular examinations or **Results** for published report cards. Quiz marks follow the existing assessment workflow. Reporting and new entries that require a year become available after setup.
+
 ## First visit to School → Dashboard
 
 Select the intended company. A Principal and a School administrator can both see the overview before setup. No invoices or attendance entries are created. Only a School administrator can select **Create academic year**. Enter Name, Date Start and Date End. Choose **Open** when the school is ready, then **Save**. The dashboard reloads and offers **Set up classes** if there are no sections yet. A Principal with the original view open can click **Refresh dashboard**.
 
-## Upgrade from 20.0.1.2.0 or 20.0.1.2.1
+## Upgrade from 20.0.1.3.0, 20.0.1.2.1 or 20.0.1.2.0
 
-See [the Gujarati instructions](docs/Green-Valley-GU.md). For an unmodified 20.0.1.2.0 or 20.0.1.2.1 installation with all eight components installed, only `smart_school` (School Dashboard) and `smart_school_communications` (School Management System) have changed. The other six stay at 20.0.1.2.0.
+See [the Gujarati instructions](docs/Green-Valley-GU.md). Three components changed. Upgrade **School Academics** (`smart_school_academics`), **School Dashboard** (`smart_school`) and **School Management System** (`smart_school_communications`) together. The other five stay at 20.0.1.2.0. The Academics update installs the quiz field, so upgrade it first when using the Apps screen.
 
-Back up the database, filestore, configuration and custom add-ons. Try this first on a staging copy. Stop Odoo, replace those two folders in your existing add-ons directory, then upgrade both using your own configuration, database name and Odoo Python environment. From the directory with odoo-bin, run the following command once.
+Back up the database, filestore, configuration and custom add-ons. Try this first on a staging copy. Stop Odoo, replace those three folders in your existing add-ons directory, then upgrade all three using your own configuration, database name and Odoo Python environment. From the directory with odoo-bin, run the following command once.
 
 ```sh
-python odoo-bin -c "path/to/odoo.conf" -d DB_NAME -u smart_school,smart_school_communications --stop-after-init
+python odoo-bin -c "path/to/odoo.conf" -d DB_NAME -u smart_school_academics,smart_school,smart_school_communications --stop-after-init
 ```
 
-Alternatively, restart Odoo with the replacement files, update the Apps list with developer mode enabled, remove the default Apps filter, and upgrade **School Dashboard** and **School Management System**. Do not uninstall. Restart the normal server, use Ctrl+F5 and open School → Dashboard. If an earlier version or custom modifications are installed, compare your files before following the full upgrade procedure below.
+Alternatively, restart Odoo with the replacement files, update the Apps list with developer mode enabled, remove the default Apps filter, and upgrade **School Academics**, **School Dashboard** and **School Management System** in that order. Do not uninstall. Restart the normal server, use Ctrl+F5 and open School → Dashboard. If an earlier version or custom modifications are installed, compare your files before following the full upgrade procedure below.
 
 ## Install in a new database
 

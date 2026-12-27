@@ -1,3 +1,27 @@
+# School Management System 20.0.1.3.1 | Dashboard navigation
+
+The following checks ran locally with Odoo Community 20.0-20261227, PostgreSQL 16.2 and fictional school records. Each row repeats the same 108 tests.
+
+| Scenario | Passed | Failures | Errors |
+| --- | ---: | ---: | ---: |
+| Populated database upgrade | 108 | 0 | 0 |
+| New installation | 108 | 0 | 0 |
+| Upgrade after installation | 108 | 0 | 0 |
+
+The additional assessment tests check quiz and regular exam selection, marks, approval, publishing, correction history and exclusion from the final exam selector.
+
+## Browser verification
+
+1. Upgrade School Academics, School Dashboard and School Management System on a copy with no school year. Sign in as an administrator with School billing. At 1228 × 614 verify all nine sidebar destinations open their intended Odoo lists. Use Back to return. Verify the four overview cards and the mobile Parent portal shortcut.
+2. Repeat navigation as a principal and a school administrator without billing access. Fees offers setup guidance or a sample report. No individual live bill is exposed. Test Reports and exports before setup.
+3. With each role select View demo. Check student roll, attendance, fees, quizzes, exams, results, timetable, events and family preview. Exit to the original dashboard with no year.
+4. With real Odoo records in the fictional school select a class. Verify all nine destinations, class restoration on Back and separate defaults in the New forms for quizzes and exams. Check the daily and fee cards, result report, chart points, downloads, school setup, admission and event forms, earlier year and family portal.
+5. On the populated test copy the selected class had 32 students, 14 registers, nine billing runs, seven periods and four events. Earlier-year student reports and the guardian's certificate download remained available.
+
+Use the current README for installation and upgrade steps. The following sections document earlier versions.
+
+---
+
 # School Management System 20.0.1.3.0 | Green Valley release checks
 
 On 27 December 2026 the same 106 tests passed in each scenario using local Odoo Community 20.0-20261227 and PostgreSQL 16.2. No live school data was used.
