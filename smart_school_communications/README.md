@@ -1,40 +1,63 @@
-# Smart School | Complete Odoo 20 bundle, release 20.0.1.1.0
+# School Management System | Odoo 20.0.1.2.1
 
-The ZIP contains all eight add-ons for one School application. For a new installation activate **Smart School - Homework, Notices and Certificates** (`smart_school_communications`). Its dependencies install the remaining components, including the updated `smart_school` dashboard. There is no ninth add-on. The overview uses the installed school's own company, school years, students and accounting records. The illustrative campus and fonts are bundled locally.
+Install **School Management System** once. Odoo loads eight technical components under the School menu. The existing entry point stays `smart_school_communications` so the previous installation and record identifiers remain usable. The interface and store page are in English. The illustrated Gujarati walkthrough is in `docs/Smart-School-Setup-GU.pdf`.
 
-## Updating the previous eight-add-on bundle
+## First visit to School → Dashboard
 
-If the exact 20.0.1.0.0 Step 8 release is already installed, back up the database, filestore and custom code and test on a restored copy first. Stop the normal Odoo server. Replace the complete `smart_school` and `smart_school_communications` directories with the copies in this archive. The other six directories are unchanged. Merge any local modifications separately. Update both modules in the test database, restart Odoo and refresh the browser.
+Select the intended company. A Principal and a School administrator can both see the overview before setup. No invoices or attendance entries are created. Only a School administrator can select **Create academic year**. Enter Name, Date Start and Date End. Choose **Open** when the school is ready, then **Save**. The dashboard reloads and offers **Set up classes** if there are no sections yet. A Principal with the original view open can click **Refresh dashboard**.
+
+## Dashboard update from 20.0.1.2.0
+
+See [the Gujarati instructions](docs/Dashboard-Fix-GU.md). For an unmodified 20.0.1.2.0 installation with all eight components installed, only `smart_school` (School Dashboard) and `smart_school_communications` (School Management System) have changed. The other six stay at 20.0.1.2.0.
+
+Back up the database, filestore, configuration and custom add-ons. Try this first on a staging copy. Stop Odoo, replace those two folders in your existing add-ons directory, then upgrade both using your own configuration, database name and Odoo Python environment. From the directory with odoo-bin, run the following command once.
 
 ```sh
-odoo -d school_staging -u smart_school,smart_school_communications --stop-after-init
+python odoo-bin -c "path/to/odoo.conf" -d DB_NAME -u smart_school,smart_school_communications --stop-after-init
 ```
 
-Open **School → Dashboard** as a principal or school administrator. Read `smart_school/README.md` for the reporting definitions, payment access rules and event calendar. The original Step 8 QA notes describe the communications milestone. See `smart_school/QA.md` for the combined release checks.
+Alternatively, restart Odoo with the replacement files, update the Apps list with developer mode enabled, remove the default Apps filter, and upgrade **School Dashboard** and **School Management System**. Do not uninstall. Restart the normal server, use Ctrl+F5 and open School → Dashboard. If an earlier version or custom modifications are installed, compare your files before following the full upgrade procedure below.
 
-## Installation
+## Install in a new database
 
-1. Use a host that accepts custom Python add-ons, system fonts, Pango and Python dependencies. Back up the database and filestore. Test a restored copy before changing an operating school.
-2. Extract all eight directories as siblings under a custom addons path. Keep a single copy of each module. Use the Odoo Python environment and the parent directory of the unpacked folders to install and check dependencies.
+1. Use an Odoo 20 Community server with custom Python add-ons, PostgreSQL and a compatible system environment. The test host ran Python 3.12, PostgreSQL 16.2 and WeasyPrint 70.0. Install Pango and fonts for the scripts and currency symbols your school uses. Enterprise, hosted platforms, production loads and other Odoo versions have not been validated.
+2. Extract all eight add-on folders side by side under the same custom add-ons directory. Keep each technical name unchanged and include their parent in addons_path. Use Odoo’s Python environment from that directory.
 
 ```sh
-python -m pip install -r smart_school_portal/requirements.txt
+python -m pip install -r smart_school_portal/requirements.txt XlsxWriter
 python -c "import xlsxwriter; from weasyprint import HTML; assert HTML(string='School').write_pdf().startswith(b'%PDF')"
 ```
 
-3. Include the custom directory alongside the standard paths in the Odoo configuration. Restart the server and update Apps List. Activate the new application. The equivalent first installation command is shown below. Replace the database name with the name of the staging copy.
+3. With your staging configuration, restart and update Apps List, then activate School Management System. Alternatively, with the normal server stopped, run the installation command below. Replace school_staging with your own test database name and pass your configuration path if needed. Restart Odoo after the command exits.
 
 ```sh
 odoo -d school_staging -i smart_school_communications --stop-after-init
 ```
 
-4. For a later update of an already installed eight-module suite, use the following command with the normal server stopped, then restart and reload the browser.
+4. Assign the School administrator role to the person configuring the school. Select only the intended company and go to **School → Configuration → School setup**. A new database starts without sample pupils or invoices. School → Dashboard opens the overview even before there is an academic year. The remaining components are available as technical modules outside the Apps filter.
+
+## Upgrade the existing complete eight-module bundle
+
+Back up the database, matching filestore, configuration and prior custom code together. Restore a staging copy and preserve any local edits. Stop the usual service and replace all eight add-on directories. Keep a single copy of each technical name. Confirm the Python and system dependencies and run the following update on the staging copy.
 
 ```sh
 odoo -d school_staging -u smart_school_core,smart_school_academics,smart_school_services,smart_school_fees,smart_school_operations,smart_school_portal,smart_school,smart_school_communications --stop-after-init
 ```
 
-5. Set up the school company and time zone, an open school year, classes, students and teaching assignments. See the earlier add-on guides for admissions, staff, finance and parent account setup. A normal installation creates no example transactions. QA.md contains the optional demonstration steps.
+Restart, reload the browser and check admission numbers, enrollments, balances, published results and guardian permissions for an existing child in both years. Compare the counts with the pre-upgrade copy. Check the setup and dashboard menus. If the update fails, restore the matching code, database and filestore together. Technical modules already installed must stay installed. Do not uninstall a dependency to change how it appears in the Apps list.
+
+## Where to start
+
+| Need | File or menu |
+| --- | --- |
+| First setup and CSV sample columns | School → Configuration → School setup and docs/OPERATIONS.md |
+| Staff permissions and support | docs/OPERATIONS.md |
+| Application and guardian records | smart_school_core/README.md |
+| Classes, fees, bus routes and promotion | smart_school_operations/README.md |
+| Portal access and downloads | smart_school_portal/README.md |
+| Dashboard, reports and payment visibility | smart_school/README.md |
+| QA results and a disposable demo | QA.md |
+| Store preview with local images | static/description/index.html |
 
 ## Staff workflow
 
@@ -59,4 +82,4 @@ The Certificates tab in the student form lists records across years. A principal
 
 Use the existing authenticated portal contact. Enable Academic access on the valid guardian link. Select My School, choose the child and year, then open School updates. Family accounts can read classwork, notices and announcements and download the selected enrollment's issued certificates. A finance-only contact does not receive these features. The portal checks the guardian relationship again on every page and download. Each notice is stored once per enrollment audience, so both eligible guardians of the same child see it.
 
-This release uses in-portal publication. It sends no external messages, accepts no homework file uploads and provides no public certificate lookup. The UI and certificate templates are in English. The operator guide is in Gujarati. The author and OPL-1 manifest values follow the earlier development releases and need confirmation before distribution. No store submission is included.
+This release uses in-portal publication. It sends no external messages, accepts no homework file uploads and provides no public certificate lookup. The UI and certificate templates are in English. The operator guide is in Gujarati.
