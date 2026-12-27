@@ -1,0 +1,84 @@
+<odoo>
+  <template id="updates_entry" inherit_id="smart_school_portal.my_school" name="Family board entry">
+    <xpath expr="//div[hasclass('ss-stats')]" position="after">
+      <t t-set="updates" t-value="profile.get('board')"/>
+      <section t-if="academic and updates" class="ss8-entry" id="school-updates">
+        <a t-att-href="updates['url']"><b>School updates</b> <span>View all →</span></a>
+        <nav aria-label="Updates for this academic year">
+          <a t-att-href="updates['url'] + '#homework'">Homework <b t-out="len(updates['work'])"/></a>
+          <a t-att-href="updates['url'] + '#notices'">Notices <b t-out="len(updates['notices'])"/></a>
+          <a t-att-href="updates['url'] + '#certificates'">Certificates <b t-out="len(updates['docs'])"/></a>
+        </nav>
+      </section>
+    </xpath>
+  </template>
+  <template id="board" name="School updates">
+    <t t-call="portal.portal_layout" additional_title.translate="School updates">
+      <main class="ssp ss8" id="school">
+        <div class="ss8-top">
+          <a t-att-href="identity['url']" class="ss8-back">← My School</a>
+          <span t-out="identity['school']"/>
+        </div>
+        <header class="ss8-head">
+          <div>
+            <div class="ss8-caption">School updates</div>
+            <h1 t-out="identity['student']"/>
+            <div class="ss8-meta"><span t-out="identity['admission']"/> · Academic year <span t-out="identity['year']"/></div>
+          </div>
+          <a t-att-href="identity['url']" class="ss8-switch">Change child or year</a>
+        </header>
+        <nav class="ss8-nav" aria-label="Jump to section">
+          <a href="#homework">Homework <b t-out="len(board['work'])"/></a>
+          <a href="#notices">Notices <b t-out="len(board['notices'])"/></a>
+          <a href="#certificates">Certificates <b t-out="len(board['docs'])"/></a>
+        </nav>
+        <div class="ss8-grid">
+          <section class="ss-box" id="homework">
+            <h2>Homework</h2>
+            <p t-if="not board['work']" class="ss8-empty">No homework has been shared for this year.</p>
+            <article t-foreach="board['work']" t-as="h">
+              <div class="ss8-row">
+                <span class="ss8-pill" t-out="h['subject']"/>
+                <span t-att-class="'ss8-past' if h['past'] else 'ss8-due'">Due <t t-out="h['due']"/></span>
+              </div>
+              <h3 t-out="h['name']"/>
+              <p class="ss8-text" t-out="h['body']"/>
+              <small><t t-out="h['day']"/> · <t t-out="h['audience']"/></small>
+            </article>
+          </section>
+          <section class="ss-box" id="notices">
+            <h2>Notice board</h2>
+            <p t-if="not board['notices']" class="ss8-empty">No current notices or announcements.</p>
+            <article t-foreach="board['notices']" t-as="n">
+              <div class="ss8-row">
+                <span class="ss8-pill ss8-purple" t-if="n['scope'] == 'school'">School announcement</span>
+                <span class="ss8-pill ss8-blue" t-elif="n['scope'] == 'section'">Class notice</span>
+                <span class="ss8-pill" t-else="">Individual notice</span>
+                <small t-out="n['day']"/>
+              </div>
+              <h3 t-out="n['name']"/>
+              <p class="ss8-text" t-out="n['body']"/>
+              <small t-if="n['expires']">Visible through <t t-out="n['expires']"/></small>
+            </article>
+          </section>
+        </div>
+        <section class="ss-box" id="certificates">
+          <h2>Certificate history</h2>
+          <p t-if="not board['docs']" class="ss8-empty">No certificates issued for this year.</p>
+          <article t-foreach="board['docs']" t-as="d" class="ss8-row">
+            <div class="ss8-doc">
+              <svg width="40" height="44" viewBox="0 0 40 44" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+                <path d="M8 4H25L33 12V36H8Z M25 4V12H33 M14 16H27 M14 21H23"/>
+                <path d="M23 33L22 41L27 38L32 41L31 33" fill="#fff"/>
+                <circle cx="27" cy="30" r="6" fill="#e3f5ee"/>
+              </svg>
+              <div><h3 t-out="d['name']"/><small><t t-out="d['number']"/> · Issued <t t-out="d['day']"/></small></div>
+            </div>
+            <a t-if="d['href']" t-att-href="d['href']" class="ss8-download" download="">Download PDF ↓</a>
+            <span t-else="" class="ss8-pill ss8-revoked">Revoked</span>
+          </article>
+        </section>
+      </main>
+    </t>
+  </template>
+</odoo>

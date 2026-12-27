@@ -1,0 +1,9 @@
+<odoo noupdate="1">
+  <record id="sequence_certificate" model="ir.sequence">
+    <field name="name">School certificates</field>
+    <field name="code">school.certificate</field>
+    <field name="prefix">CERT-</field>
+    <field name="padding">6</field>
+    <field name="company_id" eval="False"/>
+  </record>
+</odoo>

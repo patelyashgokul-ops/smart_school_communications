@@ -1,0 +1,12 @@
+id,name,model_id,group_id/id,operation,domain
+school_homework_company,homework company,school.homework,,crud,"[('company_id', 'in', company_ids)]"
+school_homework_manager,homework manager,school.homework,smart_school_core.group_manager,cru,
+school_homework_principal,homework principal,school.homework,smart_school_core.group_principal,cru,
+school_homework_teacher,homework teacher,school.homework,smart_school_academics.group_teacher,cru,"[('assignment_id.teacher_id.user_id', '=', user.id)]"
+school_notice_company,notice company,school.notice,,crud,"[('company_id', 'in', company_ids)]"
+school_notice_manager,notice manager,school.notice,smart_school_core.group_manager,cru,
+school_notice_principal,notice principal,school.notice,smart_school_core.group_principal,cru,
+school_certificate_company,certificate company,school.certificate,,crud,"[('company_id', 'in', company_ids)]"
+school_certificate_manager,certificate manager,school.certificate,smart_school_core.group_manager,cru,
+school_certificate_principal,certificate principal,school.certificate,smart_school_core.group_principal,cru,
+school_certificate_revoke_principal,certificate revoke principal,school.certificate.revoke,smart_school_core.group_principal,crud,

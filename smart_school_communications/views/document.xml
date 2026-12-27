@@ -1,0 +1,66 @@
+<odoo>
+  <template id="certificate_pdf">
+    <html lang="en"><head>
+      <meta charset="utf-8"/>
+      <title><t t-out="d['title']"/> · <t t-out="d['number']"/></title>
+      <style>
+        @page{size:A4 portrait;margin:14mm}
+        body{margin:0;color:#1d3148;font:11pt/1.45 "DejaVu Sans",sans-serif;overflow-wrap:anywhere}
+        main{border:1.3pt solid #1d635a;padding:4pt}
+        article{border:.65pt solid #bb9963;padding:23pt 30pt 21pt;min-height:675pt}
+        .row{display:flex;justify-content:space-between;align-items:center;gap:10pt}
+        .top{font-size:9pt;color:#395d69;padding-bottom:12pt;border-bottom:.65pt solid #bfcdd4}
+        .top b{letter-spacing:1pt;color:#0c685b}
+        header{text-align:center;padding:22pt 0 12pt}
+        h1,h2,p{margin:0}
+        h1{font: bold 23pt/1.22 "DejaVu Serif",serif;color:#1d3148}
+        h2{font: bold 19pt/1.2 "DejaVu Serif",serif;color:#0b6559;margin:10pt 0}
+        .school{font-size:12pt;font-weight:bold;letter-spacing:1pt;margin-bottom:16pt}
+        .ornament{margin:12pt auto 19pt;width:100pt;border-bottom:1.5pt solid #bb9963}
+        .intro{color:#54687a;font-size:11pt}
+        .text{font-size:12pt;line-height:1.53;margin:14pt 0 20pt;text-align:center;white-space:pre-wrap}
+        .info{display:flex;background:#eff6f5;padding:13pt 8pt;border-radius:6pt;margin:23pt 0 13pt}
+        .info div{flex:1;text-align:center;padding:2pt;border-right:.6pt solid #ccdcda}
+        .info div:last-child{border:0}
+        small{display:block;font-size:8.5pt;letter-spacing:.35pt;margin-bottom:3pt;color:#466375}
+        footer{margin-top:39pt;break-inside:avoid}
+        footer .row{align-items:flex-start}
+        footer .sign{max-width:54%}
+        footer .stamp{width:156pt;border-top:.7pt solid #9eafb6;text-align:center;padding-top:5pt}
+        .foot{font-size:8.5pt;margin-top:29pt;border-top:.6pt solid #cbd5dc;padding-top:10pt;color:#506474}
+      </style>
+    </head><body>
+      <main><article>
+        <div class="row top"><b t-out="d['number']"/><span>Issued on <t t-out="d['date']"/></span></div>
+        <header>
+          <div class="school" t-out="d['school']"/>
+          <svg width="74" height="74" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="40" cy="40" r="37" fill="#eff6f5" stroke="#b5955e" stroke-width="1.2"/>
+            <circle cx="40" cy="40" r="32" fill="#0b6559"/>
+            <path d="M19 33 L40 23 L61 33 L40 43 Z M26 38 V49 Q40 60 54 49 V38 M60 33 V47" fill="none" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/>
+          </svg>
+          <div style="height:12pt"></div>
+          <h1 t-out="d['title']"/>
+          <div class="ornament"></div>
+          <p class="intro">This is to certify that</p>
+          <h2 t-out="d['pupil']"/>
+          <p>was enrolled in <b t-out="d['grade']"/>, Section <b t-out="d['section']"/><br/>
+             for the academic year <b t-out="d['year']"/> at <t t-out="d['school']"/>.</p>
+        </header>
+        <div class="info">
+          <div><small>Admission number</small><b t-out="d['admission']"/></div>
+          <div><small>Roll number</small><b t-out="d['roll']"/></div>
+          <div><small>Academic year</small><b t-out="d['year']"/></div>
+        </div>
+        <p class="text" t-if="d['details']" t-out="d['details']"/>
+        <footer>
+          <div class="row">
+            <div class="sign"><small>Issued by</small><b t-out="d['issuer']"/><small>Principal</small></div>
+            <div class="stamp"><small>Signature and school seal</small></div>
+          </div>
+          <p class="foot">To confirm the current status of this document, contact the school office and quote certificate number <b t-out="d['number']"/>.</p>
+        </footer>
+      </article></main>
+    </body></html>
+  </template>
+</odoo>
