@@ -1,14 +1,22 @@
-# School Management System | Odoo 20.0.1.2.1
+# School Management System | Odoo 20.0.1.3.0
 
 Install **School Management System** once. Odoo loads eight technical components under the School menu. The existing entry point stays `smart_school_communications` so the previous installation and record identifiers remain usable. The interface and store page are in English. The illustrated Gujarati walkthrough is in `docs/Smart-School-Setup-GU.pdf`.
+
+## Try Green Valley in your current database
+
+Open **School → Dashboard → View demo** as a School administrator or Principal. You can use the preview in a school with no academic year and in a database without Odoo demo records. It reads the two included sample registers. There is no import step. Click **View 602 students** or select **AY 2025-26** to view the larger example. Return to **AY 2026-27** for the 32-student example. **Exit demo** returns to your school's selection.
+
+Inside the demo, the dashboard sidebar and cards open fictional reports. In AY 2025-26 choose All classes and Parent portal for Aarav Patel's Grade 7 example. The selected day controls the daily roll and chart. Fee balances are for the entire demo year. The date button returns to the last recorded day in that sample. Receipts, downloads and form edits stay outside the demo. Odoo's top application menus always open your company's real records.
+
+The two examples are independent school snapshots. Only the featured pupil's history is linked across both examples by admission number. No extra students are promoted or posted into the company. The optional native test fixture is documented at the end.
 
 ## First visit to School → Dashboard
 
 Select the intended company. A Principal and a School administrator can both see the overview before setup. No invoices or attendance entries are created. Only a School administrator can select **Create academic year**. Enter Name, Date Start and Date End. Choose **Open** when the school is ready, then **Save**. The dashboard reloads and offers **Set up classes** if there are no sections yet. A Principal with the original view open can click **Refresh dashboard**.
 
-## Dashboard update from 20.0.1.2.0
+## Upgrade from 20.0.1.2.0 or 20.0.1.2.1
 
-See [the Gujarati instructions](docs/Dashboard-Fix-GU.md). For an unmodified 20.0.1.2.0 installation with all eight components installed, only `smart_school` (School Dashboard) and `smart_school_communications` (School Management System) have changed. The other six stay at 20.0.1.2.0.
+See [the Gujarati instructions](docs/Green-Valley-GU.md). For an unmodified 20.0.1.2.0 or 20.0.1.2.1 installation with all eight components installed, only `smart_school` (School Dashboard) and `smart_school_communications` (School Management System) have changed. The other six stay at 20.0.1.2.0.
 
 Back up the database, filestore, configuration and custom add-ons. Try this first on a staging copy. Stop Odoo, replace those two folders in your existing add-ons directory, then upgrade both using your own configuration, database name and Odoo Python environment. From the directory with odoo-bin, run the following command once.
 
@@ -83,3 +91,18 @@ The Certificates tab in the student form lists records across years. A principal
 Use the existing authenticated portal contact. Enable Academic access on the valid guardian link. Select My School, choose the child and year, then open School updates. Family accounts can read classwork, notices and announcements and download the selected enrollment's issued certificates. A finance-only contact does not receive these features. The portal checks the guardian relationship again on every page and download. Each notice is stored once per enrollment audience, so both eligible guardians of the same child see it.
 
 This release uses in-portal publication. It sends no external messages, accepts no homework file uploads and provides no public certificate lookup. The UI and certificate templates are in English. The operator guide is in Gujarati.
+
+## Optional native test database
+
+Skip this section when using **View demo**. For developers who need editable Odoo records, this optional fixture builds the operational example with 32 students in Grade 8-B and Aarav's earlier Grade 7 history. The 602-student register stays in the preview. The native fixture uses the existing school workflows, actual accounting and a fixed reference date. The two examples differ in enrollment identifiers, optional reports, school name and receipt sequences.
+
+Use a new disposable Odoo Community 20 database named with the prefix `ss5_demo_gv`. Never use a live database, a production clone or an existing school. This requires the bundled demo records, the standard demo chart with an income account, a manual incoming bank method and the application dependencies. It creates users, changes the demo bank configuration, posts financial transactions and commits in stages. Run it with a server date of 27 December 2026 or later to avoid creating future attendance. No login secrets or invitations are supplied.
+
+From the parent of all eight folders, use the appropriate configuration and Odoo launcher for the test server. These commands use shell input redirection as supported in Command Prompt or Bash.
+
+```sh
+odoo -c "path/to/odoo.conf" -d ss5_demo_gv12sample -i smart_school_communications --with-demo --stop-after-init
+odoo shell -c "path/to/odoo.conf" -d ss5_demo_gv12sample < smart_school_communications/qa/green_valley.py
+```
+
+Wait for the Green Valley ready message before starting the test server. Open **School → Dashboard**, select 2026-27 and set **27 December 2026** in the date filter. The local administrator can set a temporary password for the fictional school manager `ss5.demo.admin@example.invalid` for the detailed receipt view. The portal test partner uses `raj.patel@example.invalid`. A completed run records a marker so running the script again skips creation. If a stage fails, discard that test database and use a fresh one.

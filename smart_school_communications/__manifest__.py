@@ -1,5 +1,5 @@
 {'name': 'School Management System',
- 'version': '20.0.1.2.1',
+ 'version': '20.0.1.3.0',
  'author': 'Smart School Project',
  'category': 'Education',
  'summary': 'Admissions, attendance, fees, exams, buses, parent portal and year-end promotion',

@@ -1,3 +1,22 @@
+# School Management System 20.0.1.3.0 | Green Valley release checks
+
+On 27 December 2026 the same 106 tests passed in each scenario using local Odoo Community 20.0-20261227 and PostgreSQL 16.2. No live school data was used.
+
+| Scenario | Passed | Failures | Errors |
+| --- | ---: | ---: | ---: |
+| Upgrade a populated 20.0.1.2.1 copy | 106 | 0 | 0 |
+| Install the app in a fresh database | 106 | 0 | 0 |
+| Upgrade that installation | 106 | 0 | 0 |
+
+Four preview tests cover the two school snapshots, assignment of class and date filters, family history, invalid inputs, management-only access, totals and unchanged counts of school and accounting records.
+
+- In Chromium on a database without a school year, both a Principal and a School administrator opened View demo, saw the 32- and 602-pupil examples, paged through students, viewed a family summary, filtered a class, checked the timetable, events, attendance and results, and exited back to the empty company. The main overview fit widths of 320, 390, 1088 and 1440 pixels.
+- On a populated database the normal setup actions, year and class filters, downloads, admissions, principal view and family portal were tested again.
+- In a separate disposable installation with native demo data, the optional script produced 32 students, 30 present, INR 206,000 paid, INR 109,000 due and four upcoming events on 27 December 2026. A second invocation skipped creation. The 602-pupil snapshot is available in the preview only.
+- For the optional fixture follow the current README. Earlier release notes below are historical and describe the smaller development fixtures in isolation.
+
+---
+
 # School Management System 20.0.1.2.1 | Dashboard checks
 
 On 27 December 2026 the same set of 102 automated tests passed on Odoo Community 20.0-20261227 in each of the following local scenarios. All school records used in the checks were fictional.
